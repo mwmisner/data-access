@@ -1,0 +1,18 @@
+services:
+  data-access-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount your Google Takeout folder. Change the left side to your local path.
+      - ${TAKEOUT_PATH:-./data/takeout}:/data/takeout:ro
+      # Mount your Spotify export folder. Change the left side to your local path.
+      - ${SPOTIFY_PATH:-./data/spotify}:/data/spotify:ro
+    environment:
+      # Point to the mounted paths inside the container
+      DATA_ROOT: /data
+      # Subdirectory inside DATA_ROOT where YouTube Takeout lives
+      YOUTUBE_SUBDIR: ${YOUTUBE_SUBDIR:-takeout/Takeout/YouTube and YouTube Music}
+      # Subdirectory inside DATA_ROOT where Spotify export lives
+      SPOTIFY_SUBDIR: ${SPOTIFY_SUBDIR:-spotify}
+    restart: unless-stopped
